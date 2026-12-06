@@ -820,6 +820,13 @@ The `mirroring` service type mirrors requests sent to a service to other service
     Set `maxBodySize` to limit the size of the buffered body, or set `mirrorBody` to false to mirror requests without their body.
     Traefik logs a warning when a mirroring service buffers the request body without a limit.
 
+To avoid buffering the request body, set the `streamBody` option to true:
+the mirrored requests are sent along with the main request,
+and the body is streamed to the mirrors while the main service reads it.
+A mirror falling more than 1 MiB behind the main service is aborted, so that it never slows the main request down,
+and a mirrored request is aborted when the main service does not read the whole body.
+The `streamBody` option has no effect when `mirrorBody` is false, and cannot be used with `maxBodySize`.
+
 !!! warning "Default behavior of `percent`"
 
     When configuring a `mirror` service, if the `percent` field is not set, it defaults to `0`, meaning **no traffic will be sent to the mirror**.

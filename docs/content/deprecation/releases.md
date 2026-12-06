@@ -6,6 +6,7 @@ Below is a non-exhaustive list of versions and their maintenance status:
 
 | Version | Release Date | Active Support     | Security Support   |
 |---------|--------------|--------------------|--------------------|
+| 3.8     | Nov 23, 2026 | Yes                | Yes                |
 | 3.7     | May 05, 2026 | Ended Nov 23, 2026 | Yes                |
 | 3.6     | Nov 07, 2025 | Ended May 07, 2026 | Ended Aug 16, 2026 |
 | 3.5     | Jul 23, 2025 | Ended Nov 07, 2025 | No                 |
